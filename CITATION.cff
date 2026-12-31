@@ -6,7 +6,7 @@ abstract: "Free Google Sheets Apps Script custom formulas (=SUMLATOR_RANK, =SUML
 authors:
   - name: "Sumlator"
     website: "https://sumlator.com"
-version: "1.1.0"
+version: "2.0.0"
 date-released: "2026-12-31"
 license: MIT
 repository-code: "https://github.com/tqpqpqp/sumlator-sheets"
