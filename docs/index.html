@@ -11,7 +11,7 @@
   <meta property="og:description" content="30-second Apps Script setup for enriching domain lists inside Google Sheets with zero API keys, zero paid add-ons, and 6-hour caching.">
   <meta property="og:url" content="https://tqpqpqp.github.io/sumlator-sheets/">
   <meta name="twitter:card" content="summary">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Sumlator Google Sheets Formulas — Free Domain Rank, Tech Stack & DMARC Enrichment", "url": "https://tqpqpqp.github.io/sumlator-sheets/", "description": "Free zero-auth Google Sheets Apps Script formulas (=SUMLATOR_RANK, =SUMLATOR_TECH, =SUMLATOR_DMARC, =SUMLATOR_SECURITY) powered by 19.39M+ ranked domains & 6.6M+ crawled sites."}, {"@type": "SoftwareApplication", "name": "Sumlator Google Sheets Formulas (sumlator-sheets)", "applicationCategory": "BusinessApplication", "operatingSystem": "Web (Google Sheets Apps Script)", "softwareVersion": "1.1.0", "license": "https://opensource.org/licenses/MIT", "url": "https://github.com/tqpqpqp/sumlator-sheets", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Sumlator", "url": "https://sumlator.com"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Sumlator Google Sheets Formulas — Free Domain Rank, Tech Stack & DMARC Enrichment", "url": "https://tqpqpqp.github.io/sumlator-sheets/", "description": "Free zero-auth Google Sheets Apps Script formulas (=SUMLATOR_RANK, =SUMLATOR_TECH, =SUMLATOR_DMARC, =SUMLATOR_SECURITY) powered by 19.39M+ ranked domains & 6.6M+ crawled sites."}, {"@type": "SoftwareApplication", "name": "Sumlator Google Sheets Formulas (sumlator-sheets)", "applicationCategory": "BusinessApplication", "operatingSystem": "Web (Google Sheets Apps Script)", "softwareVersion": "2.0.0", "license": "https://opensource.org/licenses/MIT", "url": "https://github.com/tqpqpqp/sumlator-sheets", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Sumlator", "url": "https://sumlator.com"}}]}</script>
   <style>
     :root {
       --bg: #09090b;
@@ -200,11 +200,11 @@ function SUMLATOR_SECURITY(domain) {
 =SUMLATOR_TECH(A2)
 =SUMLATOR_DMARC(A2)
 =SUMLATOR_SECURITY(A2)">Copy All 4 Formulas</button>
-        <a class="btn" href="https://github.com/tqpqpqp/sumlator-sheets/releases/tag/v1.1.0">Release v1.1.0</a>
+        <a class="btn" href="https://github.com/tqpqpqp/sumlator-sheets/releases/tag/v2.0.0">Release v2.0.0</a>
         <a class="btn" href="https://sumlator.com/bulk">Need 500 at Once? Web Bulk Checker</a>
       </div>
       <div class="metrics">
-        <div class="metric"><strong>4 Formulas</strong><span>RANK · TECH · DMARC · SECURITY</span></div>
+        <div class="metric"><strong>7 Formulas</strong><span>RANK · TECH · DMARC · SECURITY</span></div>
         <div class="metric"><strong>19.39M+</strong><span>Multi-source ranked global domains</span></div>
         <div class="metric"><strong>6.62M+</strong><span>Crawled websites · 9,200+ techs</span></div>
         <div class="metric"><strong>6-Hour Cache</strong><span>Built-in Apps Script CacheService</span></div>
@@ -231,6 +231,18 @@ function SUMLATOR_SECURITY(domain) {
   <div class="card-head"><span>HTTP Security Grade</span><button type="button" class="copy-btn" data-copy="=SUMLATOR_SECURITY(A2)">Copy Formula</button></div>
   <pre><code>=SUMLATOR_SECURITY(A2)</code></pre>
   <p class="card-desc">Returns HTTP security header grade from A+ through F (evaluating HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy).</p>
+</article><article class="card">
+  <div class="card-head"><span>Infrastructure Stack (v2.0)</span><button type="button" class="copy-btn" data-copy="=SUMLATOR_INFRA(A2)">Copy Formula</button></div>
+  <pre><code>=SUMLATOR_INFRA(A2)</code></pre>
+  <p class="card-desc">Returns detected CDN, Hosting, DNS, and Email providers for any domain in a single readable summary string.</p>
+</article><article class="card">
+  <div class="card-head"><span>Backlinks Summary (v2.0)</span><button type="button" class="copy-btn" data-copy="=SUMLATOR_BACKLINKS(A2)">Copy Formula</button></div>
+  <pre><code>=SUMLATOR_BACKLINKS(A2)</code></pre>
+  <p class="card-desc">Returns Common Crawl 126.1M-domain inbound referring domains count and PageRank signal.</p>
+</article><article class="card">
+  <div class="card-head"><span>Batched Bulk Enrichment (v2.0)</span><button type="button" class="copy-btn" data-copy="=SUMLATOR_BULK(A2:A100)">Copy Formula</button></div>
+  <pre><code>=SUMLATOR_BULK(A2:A100)</code></pre>
+  <p class="card-desc">Enriches up to 500 domains per POST /api/v1/bulk request using CacheService.getAll() — avoids per-cell Apps Script quota limits.</p>
 </article>
       </div>
     </section>
@@ -244,7 +256,7 @@ function SUMLATOR_SECURITY(domain) {
       </ol>
       <div class="card">
         <div class="card-head"><span>sumlator.gs (MIT Licensed · Verbatim Source)</span><button type="button" class="copy-btn" data-copy="/**
- * Sumlator Free Google Sheets Domain Intelligence Formulas
+ * Sumlator Free Google Sheets Domain Intelligence Formulas (v2.0)
  * Source: https://sumlator.com/developers | https://github.com/tqpqpqp/sumlator-sheets
  *
  * Installation (30 seconds):
@@ -253,58 +265,214 @@ function SUMLATOR_SECURITY(domain) {
  *   3. Use directly in any cell:
  *        =SUMLATOR_RANK(A2)
  *        =SUMLATOR_TECH(A2)
- *        =SUMLATOR_DMARC(A2)
  *        =SUMLATOR_SECURITY(A2)
+ *        =SUMLATOR_DMARC(A2)
+ *        =SUMLATOR_INFRA(A2)
+ *        =SUMLATOR_BACKLINKS(A2)
+ *        =SUMLATOR_BULK(A2:A100)
  */
 
-var SUMLATOR_API_BASE = &#x27;https://sumlator.com/api/v1/domain/&#x27;;
+var SUMLATOR_API_ORIGIN = &#x27;https://sumlator.com&#x27;;
+var SUMLATOR_API_BASE = SUMLATOR_API_ORIGIN + &#x27;/api/v1/domain/&#x27;;
+var SUMLATOR_BULK_URL = SUMLATOR_API_ORIGIN + &#x27;/api/v1/bulk&#x27;;
 var SUMLATOR_CACHE_TTL_SEC = 21600; // 6 hours
+var SUMLATOR_BULK_CHUNK_SIZE = 500;
 
 function _sumlatorNormalizeDomain(raw) {
-  if (!raw) return &#x27;&#x27;;
+  if (raw === null || raw === undefined) return &#x27;&#x27;;
   var s = String(raw).trim().toLowerCase();
+  if (!s) return &#x27;&#x27;;
   s = s.replace(/^https?:\/\//, &#x27;&#x27;).split(&#x27;/&#x27;)[0].split(&#x27;?&#x27;)[0].split(&#x27;#&#x27;)[0];
-  s = s.replace(/^www\./, &#x27;&#x27;);
-  if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(s)) return &#x27;&#x27;;
+  s = s.replace(/:\d+$/, &#x27;&#x27;).replace(/\.+$/, &#x27;&#x27;);
+  while (s.indexOf(&#x27;www.&#x27;) === 0) {
+    s = s.slice(4);
+  }
+  if (!s || s.length &gt; 253 || !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/.test(s)) {
+    return &#x27;&#x27;;
+  }
   return s;
+}
+
+function _sumlatorGetCache() {
+  try {
+    return CacheService.getScriptCache();
+  } catch (e) {
+    return null;
+  }
+}
+
+function _sumlatorCacheGetAll(cache, keys) {
+  if (!cache || !keys.length) return {};
+  if (typeof cache.getAll === &#x27;function&#x27;) {
+    try {
+      return cache.getAll(keys) || {};
+    } catch (e) {}
+  }
+  var out = {};
+  for (var i = 0; i &lt; keys.length; i++) {
+    try {
+      var val = cache.get(keys[i]);
+      if (val !== null &amp;&amp; val !== undefined) out[keys[i]] = val;
+    } catch (e) {}
+  }
+  return out;
+}
+
+function _sumlatorCachePutAll(cache, entries) {
+  if (!cache) return;
+  try {
+    if (typeof cache.putAll === &#x27;function&#x27;) {
+      cache.putAll(entries, SUMLATOR_CACHE_TTL_SEC);
+      return;
+    }
+    for (var key in entries) {
+      if (Object.prototype.hasOwnProperty.call(entries, key)) {
+        cache.put(key, entries[key], SUMLATOR_CACHE_TTL_SEC);
+      }
+    }
+  } catch (e) {}
 }
 
 function _sumlatorFetchProfile(rawDomain) {
   var domain = _sumlatorNormalizeDomain(rawDomain);
-  if (!domain) return null;
+  if (!domain) return { ok: true, found: false, data: null };
 
-  var cache = CacheService.getScriptCache();
-  var cacheKey = &#x27;sumlator_v1_&#x27; + domain;
-  var cached = cache.get(cacheKey);
-  if (cached) {
-    try {
-      return JSON.parse(cached);
-    } catch (e) {}
+  var cache = _sumlatorGetCache();
+  var cacheKey = &#x27;sumlator_v2_profile_&#x27; + domain;
+  if (cache) {
+    var cached = cache.get(cacheKey);
+    if (cached) {
+      try {
+        return { ok: true, found: true, data: JSON.parse(cached) };
+      } catch (e) {}
+    }
   }
 
   var resp = UrlFetchApp.fetch(SUMLATOR_API_BASE + encodeURIComponent(domain), {
     muteHttpExceptions: true,
     headers: { Accept: &#x27;application/json&#x27; },
   });
-  if (resp.getResponseCode() !== 200) return null;
+  var code = resp.getResponseCode();
+  if (code === 404) {
+    return { ok: true, found: false, data: null };
+  }
+  if (code !== 200) {
+    return { ok: false, found: false, data: null, error: &#x27;HTTP &#x27; + code };
+  }
 
   var text = resp.getContentText();
+  if (!text) {
+    return { ok: false, found: false, data: null, error: &#x27;Empty response&#x27; };
+  }
+  var parsed = null;
   try {
-    cache.put(cacheKey, text.slice(0, 95000), SUMLATOR_CACHE_TTL_SEC);
-  } catch (e) {}
-  return JSON.parse(text);
+    parsed = JSON.parse(text);
+  } catch (e) {
+    return { ok: false, found: false, data: null, error: &#x27;Invalid JSON&#x27; };
+  }
+
+  if (cache &amp;&amp; text.length &lt;= 95000) {
+    try {
+      cache.put(cacheKey, text, SUMLATOR_CACHE_TTL_SEC);
+    } catch (e) {}
+  }
+  return { ok: true, found: true, data: parsed };
+}
+
+function _sumlatorCompactBulkItem(item) {
+  return {
+    domain: item.domain,
+    global_rank: item.global_rank || null,
+    security_grade: item.security_grade || null,
+    has_spf: typeof item.has_spf === &#x27;boolean&#x27; ? item.has_spf : null,
+    has_dmarc: typeof item.has_dmarc === &#x27;boolean&#x27; ? item.has_dmarc : null,
+    cdn_provider: item.cdn_provider || null,
+    hosting_provider: item.hosting_provider || null,
+    tech_stack: Array.isArray(item.tech_stack) ? item.tech_stack.slice(0, 8) : [],
+    ref_subnets: typeof item.ref_subnets === &#x27;number&#x27; ? item.ref_subnets : null,
+  };
+}
+
+function _sumlatorFetchBulkChunk(chunk, cache) {
+  var resp = UrlFetchApp.fetch(SUMLATOR_BULK_URL, {
+    method: &#x27;post&#x27;,
+    contentType: &#x27;application/json&#x27;,
+    muteHttpExceptions: true,
+    headers: { Accept: &#x27;application/json&#x27; },
+    payload: JSON.stringify({ domains: chunk }),
+  });
+  var code = resp.getResponseCode();
+  if (code !== 200) {
+    return { ok: false, error: &#x27;HTTP &#x27; + code, items: {} };
+  }
+
+  var payload = null;
+  try {
+    payload = JSON.parse(resp.getContentText());
+  } catch (e) {
+    return { ok: false, error: &#x27;Invalid JSON&#x27;, items: {} };
+  }
+  if (!payload || !Array.isArray(payload.results)) {
+    return { ok: false, error: &#x27;Invalid response&#x27;, items: {} };
+  }
+
+  var items = {};
+  var toCache = {};
+  for (var k = 0; k &lt; payload.results.length; k++) {
+    var item = payload.results[k];
+    if (!item || !item.domain) continue;
+    var compact = _sumlatorCompactBulkItem(item);
+    items[item.domain] = compact;
+    toCache[&#x27;sumlator_v2_bulk_&#x27; + item.domain] = JSON.stringify(compact);
+  }
+  if (cache &amp;&amp; Object.keys(toCache).length &gt; 0) {
+    _sumlatorCachePutAll(cache, toCache);
+  }
+  return { ok: true, items: items };
+}
+
+function _sumlatorFetchBulkSingle(rawDomain) {
+  var domain = _sumlatorNormalizeDomain(rawDomain);
+  if (!domain) return { ok: true, found: false, item: null };
+
+  var cache = _sumlatorGetCache();
+  var key = &#x27;sumlator_v2_bulk_&#x27; + domain;
+  if (cache) {
+    var raw = cache.get(key);
+    if (raw) {
+      try {
+        return { ok: true, found: true, item: JSON.parse(raw) };
+      } catch (e) {}
+    }
+  }
+
+  var res = _sumlatorFetchBulkChunk([domain], cache);
+  if (!res.ok) {
+    return { ok: false, found: false, item: null, error: res.error };
+  }
+  var foundItem = res.items[domain] || null;
+  return { ok: true, found: Boolean(foundItem), item: foundItem };
+}
+
+function _sumlatorFormatEmailPosture(hasSpf, hasDmarc) {
+  if (hasSpf === true &amp;&amp; hasDmarc === true) return &#x27;SPF + DMARC&#x27;;
+  if (hasSpf === true) return hasDmarc === false ? &#x27;SPF only&#x27; : &#x27;SPF (DMARC not checked)&#x27;;
+  if (hasDmarc === true) return hasSpf === false ? &#x27;DMARC only&#x27; : &#x27;DMARC (SPF not checked)&#x27;;
+  if (hasSpf === false &amp;&amp; hasDmarc === false) return &#x27;Missing&#x27;;
+  return &#x27;Not checked&#x27;;
 }
 
 /**
  * Returns the Sumlator Global Rank for a domain.
  * @param {string} domain Domain or URL (e.g. &quot;github.com&quot;)
- * @return {number|string} Global rank integer or &quot;Unranked&quot;
+ * @return {number|string} Global rank integer, &quot;Unranked&quot;, or &quot;Error: ...&quot;
  * @customfunction
  */
 function SUMLATOR_RANK(domain) {
-  var data = _sumlatorFetchProfile(domain);
-  if (!data || !data.global_rank) return &#x27;Unranked&#x27;;
-  return Number(data.global_rank);
+  var res = _sumlatorFetchProfile(domain);
+  if (!res.ok) return &#x27;Error: &#x27; + res.error;
+  if (!res.found || !res.data || !res.data.global_rank) return &#x27;Unranked&#x27;;
+  return Number(res.data.global_rank);
 }
 
 /**
@@ -314,40 +482,193 @@ function SUMLATOR_RANK(domain) {
  * @customfunction
  */
 function SUMLATOR_TECH(domain) {
-  var data = _sumlatorFetchProfile(domain);
-  var stack = data &amp;&amp; data.tech &amp;&amp; Array.isArray(data.tech.tech_stack) ? data.tech.tech_stack : [];
+  var res = _sumlatorFetchProfile(domain);
+  if (!res.ok) return &#x27;Error: &#x27; + res.error;
+  var data = res.data;
+  var stack =
+    (data &amp;&amp; data.search_index &amp;&amp; Array.isArray(data.search_index.tech_stack) &amp;&amp; data.search_index.tech_stack) ||
+    [];
   return stack.length ? stack.join(&#x27;, &#x27;) : &#x27;—&#x27;;
 }
 
 /**
  * Returns SPF &amp; DMARC email authentication posture for a domain.
  * @param {string} domain Domain or URL
- * @return {string} &quot;SPF + DMARC&quot;, &quot;SPF only&quot;, &quot;DMARC only&quot;, &quot;Missing&quot;, or &quot;Not checked&quot; (that lookup got no answer)
+ * @return {string} &quot;SPF + DMARC&quot;, &quot;SPF only&quot;, &quot;DMARC only&quot;, &quot;Missing&quot;, &quot;Not checked&quot;, or &quot;Error: ...&quot;
  * @customfunction
  */
 function SUMLATOR_DMARC(domain) {
-  var data = _sumlatorFetchProfile(domain);
-  var tech = data &amp;&amp; data.tech ? data.tech : null;
+  var res = _sumlatorFetchProfile(domain);
+  if (!res.ok) return &#x27;Error: &#x27; + res.error;
+  var tech = res.data &amp;&amp; res.data.tech ? res.data.tech : null;
   if (!tech) return &#x27;Unscanned&#x27;;
-  if (tech.has_spf &amp;&amp; tech.has_dmarc) return &#x27;SPF + DMARC&#x27;;
-  if (tech.has_spf) return tech.has_dmarc === false ? &#x27;SPF only&#x27; : &#x27;SPF (DMARC not checked)&#x27;;
-  if (tech.has_dmarc) return tech.has_spf === false ? &#x27;DMARC only&#x27; : &#x27;DMARC (SPF not checked)&#x27;;
-  return tech.has_spf === false &amp;&amp; tech.has_dmarc === false ? &#x27;Missing&#x27; : &#x27;Not checked&#x27;;
+  return _sumlatorFormatEmailPosture(tech.has_spf, tech.has_dmarc);
 }
 
 /**
- * Returns the HTTP security header grade (A+..F) for a domain.
+ * Returns the HTTP security header grade (A+..F) for a domain via /api/v1/bulk (6h cached).
  * @param {string} domain Domain or URL
- * @return {string} Grade or &quot;—&quot;
+ * @return {string} Grade, &quot;—&quot;, or &quot;Error: ...&quot;
  * @customfunction
  */
 function SUMLATOR_SECURITY(domain) {
-  var data = _sumlatorFetchProfile(domain);
-  var g = data &amp;&amp; data.tech &amp;&amp; data.tech.security_grade ? String(data.tech.security_grade).trim() : &#x27;&#x27;;
+  var res = _sumlatorFetchBulkSingle(domain);
+  if (!res.ok) return &#x27;Error: &#x27; + res.error;
+  var g = res.item &amp;&amp; res.item.security_grade ? String(res.item.security_grade).trim() : &#x27;&#x27;;
   return g || &#x27;—&#x27;;
-}">Copy Script</button></div>
+}
+
+/**
+ * Returns infrastructure providers (CDN / DNS / Email / ASN) for a domain.
+ * @param {string} domain Domain or URL
+ * @return {string} Infrastructure summary
+ * @customfunction
+ */
+function SUMLATOR_INFRA(domain) {
+  var res = _sumlatorFetchProfile(domain);
+  if (!res.ok) return &#x27;Error: &#x27; + res.error;
+  var data = res.data;
+  if (!data) return &#x27;—&#x27;;
+  var parts = [];
+  var tech = data.tech || {};
+  var infra = data.infra_intel || {};
+  if (tech.cdn_provider) parts.push(&#x27;CDN: &#x27; + tech.cdn_provider);
+  if (tech.dns_provider) parts.push(&#x27;DNS: &#x27; + tech.dns_provider);
+  if (tech.email_provider) parts.push(&#x27;Email: &#x27; + tech.email_provider);
+  if (infra.peeringdb &amp;&amp; infra.peeringdb.name) {
+    parts.push(&#x27;ASN: &#x27; + (infra.asn ? &#x27;AS&#x27; + infra.asn + &#x27; &#x27; : &#x27;&#x27;) + infra.peeringdb.name);
+  } else if (infra.asn) {
+    parts.push(&#x27;ASN: AS&#x27; + infra.asn);
+  }
+  return parts.length ? parts.join(&#x27; | &#x27;) : &#x27;—&#x27;;
+}
+
+/**
+ * Returns inbound referring domains count (Common Crawl 126.1M graph or OPR referring domains).
+ * @param {string} domain Domain or URL
+ * @return {number|string} Referring domains count, &quot;—&quot;, or &quot;Error: ...&quot;
+ * @customfunction
+ */
+function SUMLATOR_BACKLINKS(domain) {
+  var res = _sumlatorFetchProfile(domain);
+  if (!res.ok) return &#x27;Error: &#x27; + res.error;
+  var data = res.data;
+  if (!data) return &#x27;—&#x27;;
+  if (typeof data.cc_in_degree === &#x27;number&#x27; &amp;&amp; data.cc_in_degree &gt;= 0) {
+    return Number(data.cc_in_degree);
+  }
+  if (typeof data.opr_ref_domains === &#x27;number&#x27; &amp;&amp; data.opr_ref_domains &gt;= 0) {
+    return Number(data.opr_ref_domains);
+  }
+  return &#x27;—&#x27;;
+}
+
+function _sumlatorBulkRowFromItem(item) {
+  if (!item) {
+    return [&#x27;Unranked&#x27;, &#x27;—&#x27;, &#x27;Unscanned&#x27;, &#x27;—&#x27;, &#x27;—&#x27;, &#x27;—&#x27;];
+  }
+  var rank = item.global_rank ? Number(item.global_rank) : &#x27;Unranked&#x27;;
+  var grade = item.security_grade ? String(item.security_grade).trim() : &#x27;—&#x27;;
+  var emailAuth = _sumlatorFormatEmailPosture(item.has_spf, item.has_dmarc);
+  var cdn = item.cdn_provider || item.hosting_provider || &#x27;—&#x27;;
+  var stack = Array.isArray(item.tech_stack) &amp;&amp; item.tech_stack.length ? item.tech_stack.slice(0, 6).join(&#x27;, &#x27;) : &#x27;—&#x27;;
+  var refSubnets = typeof item.ref_subnets === &#x27;number&#x27; ? Number(item.ref_subnets) : &#x27;—&#x27;;
+  return [rank, grade, emailAuth, cdn, stack, refSubnets];
+}
+
+/**
+ * Batch-enriches a range of domains (e.g. A2:A100) using a single POST /api/v1/bulk request
+ * with 6-hour CacheService caching (cache.getAll + cache.putAll) instead of 100 individual HTTP calls.
+ * Returns 6 columns per row: [Global Rank, Security Grade, Email Auth, CDN/Host, Tech Stack, Ref Subnets].
+ *
+ * @param {Array&lt;Array&lt;string&gt;&gt;|string} domainRange Range of domains (e.g. A2:A100)
+ * @param {boolean=} includeHeader Optional: set TRUE to prepend column headers (default FALSE)
+ * @return {Array&lt;Array&lt;string|number&gt;&gt;} 2D array aligned with input rows
+ * @customfunction
+ */
+function SUMLATOR_BULK(domainRange, includeHeader) {
+  var rows = Array.isArray(domainRange) ? domainRange : [[domainRange]];
+  var normalizedRows = [];
+  var uniqueDomains = [];
+  var seen = {};
+
+  for (var i = 0; i &lt; rows.length; i++) {
+    var cellVal = Array.isArray(rows[i]) ? rows[i][0] : rows[i];
+    var norm = _sumlatorNormalizeDomain(cellVal);
+    normalizedRows.push(norm);
+    if (norm &amp;&amp; !seen[norm]) {
+      seen[norm] = true;
+      uniqueDomains.push(norm);
+    }
+  }
+
+  var cache = _sumlatorGetCache();
+  var resolvedMap = {};
+  var errorMap = {};
+  var uncached = [];
+
+  var cacheKeys = [];
+  for (var j = 0; j &lt; uniqueDomains.length; j++) {
+    cacheKeys.push(&#x27;sumlator_v2_bulk_&#x27; + uniqueDomains[j]);
+  }
+  var cachedEntries = _sumlatorCacheGetAll(cache, cacheKeys);
+
+  for (var m = 0; m &lt; uniqueDomains.length; m++) {
+    var d = uniqueDomains[m];
+    var rawCached = cachedEntries[&#x27;sumlator_v2_bulk_&#x27; + d];
+    var hit = null;
+    if (rawCached) {
+      try {
+        hit = JSON.parse(rawCached);
+      } catch (e) {
+        hit = null;
+      }
+    }
+    if (hit) {
+      resolvedMap[d] = hit;
+    } else {
+      uncached.push(d);
+    }
+  }
+
+  // Fetch all uncached domains in chunks of 500 via POST /api/v1/bulk
+  for (var start = 0; start &lt; uncached.length; start += SUMLATOR_BULK_CHUNK_SIZE) {
+    var chunk = uncached.slice(start, start + SUMLATOR_BULK_CHUNK_SIZE);
+    var res = _sumlatorFetchBulkChunk(chunk, cache);
+    if (!res.ok) {
+      for (var c = 0; c &lt; chunk.length; c++) {
+        errorMap[chunk[c]] = res.error;
+      }
+      continue;
+    }
+    for (var domKey in res.items) {
+      if (Object.prototype.hasOwnProperty.call(res.items, domKey)) {
+        resolvedMap[domKey] = res.items[domKey];
+      }
+    }
+  }
+
+  var output = [];
+  if (includeHeader === true) {
+    output.push([&#x27;Global Rank&#x27;, &#x27;Security Grade&#x27;, &#x27;Email Auth&#x27;, &#x27;CDN / Host&#x27;, &#x27;Tech Stack&#x27;, &#x27;Ref Subnets&#x27;]);
+  }
+
+  for (var r = 0; r &lt; normalizedRows.length; r++) {
+    var dom = normalizedRows[r];
+    if (!dom) {
+      output.push([&#x27;&#x27;, &#x27;&#x27;, &#x27;&#x27;, &#x27;&#x27;, &#x27;&#x27;, &#x27;&#x27;]);
+    } else if (errorMap[dom]) {
+      output.push([&#x27;Error: &#x27; + errorMap[dom], &#x27;—&#x27;, &#x27;—&#x27;, &#x27;—&#x27;, &#x27;—&#x27;, &#x27;—&#x27;]);
+    } else {
+      output.push(_sumlatorBulkRowFromItem(resolvedMap[dom] || null));
+    }
+  }
+
+  return output;
+}
+">Copy Script</button></div>
         <pre class="code-scroll"><code>/**
- * Sumlator Free Google Sheets Domain Intelligence Formulas
+ * Sumlator Free Google Sheets Domain Intelligence Formulas (v2.0)
  * Source: https://sumlator.com/developers | https://github.com/tqpqpqp/sumlator-sheets
  *
  * Installation (30 seconds):
@@ -356,58 +677,214 @@ function SUMLATOR_SECURITY(domain) {
  *   3. Use directly in any cell:
  *        =SUMLATOR_RANK(A2)
  *        =SUMLATOR_TECH(A2)
- *        =SUMLATOR_DMARC(A2)
  *        =SUMLATOR_SECURITY(A2)
+ *        =SUMLATOR_DMARC(A2)
+ *        =SUMLATOR_INFRA(A2)
+ *        =SUMLATOR_BACKLINKS(A2)
+ *        =SUMLATOR_BULK(A2:A100)
  */
 
-var SUMLATOR_API_BASE = &#x27;https://sumlator.com/api/v1/domain/&#x27;;
+var SUMLATOR_API_ORIGIN = &#x27;https://sumlator.com&#x27;;
+var SUMLATOR_API_BASE = SUMLATOR_API_ORIGIN + &#x27;/api/v1/domain/&#x27;;
+var SUMLATOR_BULK_URL = SUMLATOR_API_ORIGIN + &#x27;/api/v1/bulk&#x27;;
 var SUMLATOR_CACHE_TTL_SEC = 21600; // 6 hours
+var SUMLATOR_BULK_CHUNK_SIZE = 500;
 
 function _sumlatorNormalizeDomain(raw) {
-  if (!raw) return &#x27;&#x27;;
+  if (raw === null || raw === undefined) return &#x27;&#x27;;
   var s = String(raw).trim().toLowerCase();
+  if (!s) return &#x27;&#x27;;
   s = s.replace(/^https?:\/\//, &#x27;&#x27;).split(&#x27;/&#x27;)[0].split(&#x27;?&#x27;)[0].split(&#x27;#&#x27;)[0];
-  s = s.replace(/^www\./, &#x27;&#x27;);
-  if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(s)) return &#x27;&#x27;;
+  s = s.replace(/:\d+$/, &#x27;&#x27;).replace(/\.+$/, &#x27;&#x27;);
+  while (s.indexOf(&#x27;www.&#x27;) === 0) {
+    s = s.slice(4);
+  }
+  if (!s || s.length &gt; 253 || !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/.test(s)) {
+    return &#x27;&#x27;;
+  }
   return s;
+}
+
+function _sumlatorGetCache() {
+  try {
+    return CacheService.getScriptCache();
+  } catch (e) {
+    return null;
+  }
+}
+
+function _sumlatorCacheGetAll(cache, keys) {
+  if (!cache || !keys.length) return {};
+  if (typeof cache.getAll === &#x27;function&#x27;) {
+    try {
+      return cache.getAll(keys) || {};
+    } catch (e) {}
+  }
+  var out = {};
+  for (var i = 0; i &lt; keys.length; i++) {
+    try {
+      var val = cache.get(keys[i]);
+      if (val !== null &amp;&amp; val !== undefined) out[keys[i]] = val;
+    } catch (e) {}
+  }
+  return out;
+}
+
+function _sumlatorCachePutAll(cache, entries) {
+  if (!cache) return;
+  try {
+    if (typeof cache.putAll === &#x27;function&#x27;) {
+      cache.putAll(entries, SUMLATOR_CACHE_TTL_SEC);
+      return;
+    }
+    for (var key in entries) {
+      if (Object.prototype.hasOwnProperty.call(entries, key)) {
+        cache.put(key, entries[key], SUMLATOR_CACHE_TTL_SEC);
+      }
+    }
+  } catch (e) {}
 }
 
 function _sumlatorFetchProfile(rawDomain) {
   var domain = _sumlatorNormalizeDomain(rawDomain);
-  if (!domain) return null;
+  if (!domain) return { ok: true, found: false, data: null };
 
-  var cache = CacheService.getScriptCache();
-  var cacheKey = &#x27;sumlator_v1_&#x27; + domain;
-  var cached = cache.get(cacheKey);
-  if (cached) {
-    try {
-      return JSON.parse(cached);
-    } catch (e) {}
+  var cache = _sumlatorGetCache();
+  var cacheKey = &#x27;sumlator_v2_profile_&#x27; + domain;
+  if (cache) {
+    var cached = cache.get(cacheKey);
+    if (cached) {
+      try {
+        return { ok: true, found: true, data: JSON.parse(cached) };
+      } catch (e) {}
+    }
   }
 
   var resp = UrlFetchApp.fetch(SUMLATOR_API_BASE + encodeURIComponent(domain), {
     muteHttpExceptions: true,
     headers: { Accept: &#x27;application/json&#x27; },
   });
-  if (resp.getResponseCode() !== 200) return null;
+  var code = resp.getResponseCode();
+  if (code === 404) {
+    return { ok: true, found: false, data: null };
+  }
+  if (code !== 200) {
+    return { ok: false, found: false, data: null, error: &#x27;HTTP &#x27; + code };
+  }
 
   var text = resp.getContentText();
+  if (!text) {
+    return { ok: false, found: false, data: null, error: &#x27;Empty response&#x27; };
+  }
+  var parsed = null;
   try {
-    cache.put(cacheKey, text.slice(0, 95000), SUMLATOR_CACHE_TTL_SEC);
-  } catch (e) {}
-  return JSON.parse(text);
+    parsed = JSON.parse(text);
+  } catch (e) {
+    return { ok: false, found: false, data: null, error: &#x27;Invalid JSON&#x27; };
+  }
+
+  if (cache &amp;&amp; text.length &lt;= 95000) {
+    try {
+      cache.put(cacheKey, text, SUMLATOR_CACHE_TTL_SEC);
+    } catch (e) {}
+  }
+  return { ok: true, found: true, data: parsed };
+}
+
+function _sumlatorCompactBulkItem(item) {
+  return {
+    domain: item.domain,
+    global_rank: item.global_rank || null,
+    security_grade: item.security_grade || null,
+    has_spf: typeof item.has_spf === &#x27;boolean&#x27; ? item.has_spf : null,
+    has_dmarc: typeof item.has_dmarc === &#x27;boolean&#x27; ? item.has_dmarc : null,
+    cdn_provider: item.cdn_provider || null,
+    hosting_provider: item.hosting_provider || null,
+    tech_stack: Array.isArray(item.tech_stack) ? item.tech_stack.slice(0, 8) : [],
+    ref_subnets: typeof item.ref_subnets === &#x27;number&#x27; ? item.ref_subnets : null,
+  };
+}
+
+function _sumlatorFetchBulkChunk(chunk, cache) {
+  var resp = UrlFetchApp.fetch(SUMLATOR_BULK_URL, {
+    method: &#x27;post&#x27;,
+    contentType: &#x27;application/json&#x27;,
+    muteHttpExceptions: true,
+    headers: { Accept: &#x27;application/json&#x27; },
+    payload: JSON.stringify({ domains: chunk }),
+  });
+  var code = resp.getResponseCode();
+  if (code !== 200) {
+    return { ok: false, error: &#x27;HTTP &#x27; + code, items: {} };
+  }
+
+  var payload = null;
+  try {
+    payload = JSON.parse(resp.getContentText());
+  } catch (e) {
+    return { ok: false, error: &#x27;Invalid JSON&#x27;, items: {} };
+  }
+  if (!payload || !Array.isArray(payload.results)) {
+    return { ok: false, error: &#x27;Invalid response&#x27;, items: {} };
+  }
+
+  var items = {};
+  var toCache = {};
+  for (var k = 0; k &lt; payload.results.length; k++) {
+    var item = payload.results[k];
+    if (!item || !item.domain) continue;
+    var compact = _sumlatorCompactBulkItem(item);
+    items[item.domain] = compact;
+    toCache[&#x27;sumlator_v2_bulk_&#x27; + item.domain] = JSON.stringify(compact);
+  }
+  if (cache &amp;&amp; Object.keys(toCache).length &gt; 0) {
+    _sumlatorCachePutAll(cache, toCache);
+  }
+  return { ok: true, items: items };
+}
+
+function _sumlatorFetchBulkSingle(rawDomain) {
+  var domain = _sumlatorNormalizeDomain(rawDomain);
+  if (!domain) return { ok: true, found: false, item: null };
+
+  var cache = _sumlatorGetCache();
+  var key = &#x27;sumlator_v2_bulk_&#x27; + domain;
+  if (cache) {
+    var raw = cache.get(key);
+    if (raw) {
+      try {
+        return { ok: true, found: true, item: JSON.parse(raw) };
+      } catch (e) {}
+    }
+  }
+
+  var res = _sumlatorFetchBulkChunk([domain], cache);
+  if (!res.ok) {
+    return { ok: false, found: false, item: null, error: res.error };
+  }
+  var foundItem = res.items[domain] || null;
+  return { ok: true, found: Boolean(foundItem), item: foundItem };
+}
+
+function _sumlatorFormatEmailPosture(hasSpf, hasDmarc) {
+  if (hasSpf === true &amp;&amp; hasDmarc === true) return &#x27;SPF + DMARC&#x27;;
+  if (hasSpf === true) return hasDmarc === false ? &#x27;SPF only&#x27; : &#x27;SPF (DMARC not checked)&#x27;;
+  if (hasDmarc === true) return hasSpf === false ? &#x27;DMARC only&#x27; : &#x27;DMARC (SPF not checked)&#x27;;
+  if (hasSpf === false &amp;&amp; hasDmarc === false) return &#x27;Missing&#x27;;
+  return &#x27;Not checked&#x27;;
 }
 
 /**
  * Returns the Sumlator Global Rank for a domain.
  * @param {string} domain Domain or URL (e.g. &quot;github.com&quot;)
- * @return {number|string} Global rank integer or &quot;Unranked&quot;
+ * @return {number|string} Global rank integer, &quot;Unranked&quot;, or &quot;Error: ...&quot;
  * @customfunction
  */
 function SUMLATOR_RANK(domain) {
-  var data = _sumlatorFetchProfile(domain);
-  if (!data || !data.global_rank) return &#x27;Unranked&#x27;;
-  return Number(data.global_rank);
+  var res = _sumlatorFetchProfile(domain);
+  if (!res.ok) return &#x27;Error: &#x27; + res.error;
+  if (!res.found || !res.data || !res.data.global_rank) return &#x27;Unranked&#x27;;
+  return Number(res.data.global_rank);
 }
 
 /**
@@ -417,38 +894,191 @@ function SUMLATOR_RANK(domain) {
  * @customfunction
  */
 function SUMLATOR_TECH(domain) {
-  var data = _sumlatorFetchProfile(domain);
-  var stack = data &amp;&amp; data.tech &amp;&amp; Array.isArray(data.tech.tech_stack) ? data.tech.tech_stack : [];
+  var res = _sumlatorFetchProfile(domain);
+  if (!res.ok) return &#x27;Error: &#x27; + res.error;
+  var data = res.data;
+  var stack =
+    (data &amp;&amp; data.search_index &amp;&amp; Array.isArray(data.search_index.tech_stack) &amp;&amp; data.search_index.tech_stack) ||
+    [];
   return stack.length ? stack.join(&#x27;, &#x27;) : &#x27;—&#x27;;
 }
 
 /**
  * Returns SPF &amp; DMARC email authentication posture for a domain.
  * @param {string} domain Domain or URL
- * @return {string} &quot;SPF + DMARC&quot;, &quot;SPF only&quot;, &quot;DMARC only&quot;, &quot;Missing&quot;, or &quot;Not checked&quot; (that lookup got no answer)
+ * @return {string} &quot;SPF + DMARC&quot;, &quot;SPF only&quot;, &quot;DMARC only&quot;, &quot;Missing&quot;, &quot;Not checked&quot;, or &quot;Error: ...&quot;
  * @customfunction
  */
 function SUMLATOR_DMARC(domain) {
-  var data = _sumlatorFetchProfile(domain);
-  var tech = data &amp;&amp; data.tech ? data.tech : null;
+  var res = _sumlatorFetchProfile(domain);
+  if (!res.ok) return &#x27;Error: &#x27; + res.error;
+  var tech = res.data &amp;&amp; res.data.tech ? res.data.tech : null;
   if (!tech) return &#x27;Unscanned&#x27;;
-  if (tech.has_spf &amp;&amp; tech.has_dmarc) return &#x27;SPF + DMARC&#x27;;
-  if (tech.has_spf) return tech.has_dmarc === false ? &#x27;SPF only&#x27; : &#x27;SPF (DMARC not checked)&#x27;;
-  if (tech.has_dmarc) return tech.has_spf === false ? &#x27;DMARC only&#x27; : &#x27;DMARC (SPF not checked)&#x27;;
-  return tech.has_spf === false &amp;&amp; tech.has_dmarc === false ? &#x27;Missing&#x27; : &#x27;Not checked&#x27;;
+  return _sumlatorFormatEmailPosture(tech.has_spf, tech.has_dmarc);
 }
 
 /**
- * Returns the HTTP security header grade (A+..F) for a domain.
+ * Returns the HTTP security header grade (A+..F) for a domain via /api/v1/bulk (6h cached).
  * @param {string} domain Domain or URL
- * @return {string} Grade or &quot;—&quot;
+ * @return {string} Grade, &quot;—&quot;, or &quot;Error: ...&quot;
  * @customfunction
  */
 function SUMLATOR_SECURITY(domain) {
-  var data = _sumlatorFetchProfile(domain);
-  var g = data &amp;&amp; data.tech &amp;&amp; data.tech.security_grade ? String(data.tech.security_grade).trim() : &#x27;&#x27;;
+  var res = _sumlatorFetchBulkSingle(domain);
+  if (!res.ok) return &#x27;Error: &#x27; + res.error;
+  var g = res.item &amp;&amp; res.item.security_grade ? String(res.item.security_grade).trim() : &#x27;&#x27;;
   return g || &#x27;—&#x27;;
-}</code></pre>
+}
+
+/**
+ * Returns infrastructure providers (CDN / DNS / Email / ASN) for a domain.
+ * @param {string} domain Domain or URL
+ * @return {string} Infrastructure summary
+ * @customfunction
+ */
+function SUMLATOR_INFRA(domain) {
+  var res = _sumlatorFetchProfile(domain);
+  if (!res.ok) return &#x27;Error: &#x27; + res.error;
+  var data = res.data;
+  if (!data) return &#x27;—&#x27;;
+  var parts = [];
+  var tech = data.tech || {};
+  var infra = data.infra_intel || {};
+  if (tech.cdn_provider) parts.push(&#x27;CDN: &#x27; + tech.cdn_provider);
+  if (tech.dns_provider) parts.push(&#x27;DNS: &#x27; + tech.dns_provider);
+  if (tech.email_provider) parts.push(&#x27;Email: &#x27; + tech.email_provider);
+  if (infra.peeringdb &amp;&amp; infra.peeringdb.name) {
+    parts.push(&#x27;ASN: &#x27; + (infra.asn ? &#x27;AS&#x27; + infra.asn + &#x27; &#x27; : &#x27;&#x27;) + infra.peeringdb.name);
+  } else if (infra.asn) {
+    parts.push(&#x27;ASN: AS&#x27; + infra.asn);
+  }
+  return parts.length ? parts.join(&#x27; | &#x27;) : &#x27;—&#x27;;
+}
+
+/**
+ * Returns inbound referring domains count (Common Crawl 126.1M graph or OPR referring domains).
+ * @param {string} domain Domain or URL
+ * @return {number|string} Referring domains count, &quot;—&quot;, or &quot;Error: ...&quot;
+ * @customfunction
+ */
+function SUMLATOR_BACKLINKS(domain) {
+  var res = _sumlatorFetchProfile(domain);
+  if (!res.ok) return &#x27;Error: &#x27; + res.error;
+  var data = res.data;
+  if (!data) return &#x27;—&#x27;;
+  if (typeof data.cc_in_degree === &#x27;number&#x27; &amp;&amp; data.cc_in_degree &gt;= 0) {
+    return Number(data.cc_in_degree);
+  }
+  if (typeof data.opr_ref_domains === &#x27;number&#x27; &amp;&amp; data.opr_ref_domains &gt;= 0) {
+    return Number(data.opr_ref_domains);
+  }
+  return &#x27;—&#x27;;
+}
+
+function _sumlatorBulkRowFromItem(item) {
+  if (!item) {
+    return [&#x27;Unranked&#x27;, &#x27;—&#x27;, &#x27;Unscanned&#x27;, &#x27;—&#x27;, &#x27;—&#x27;, &#x27;—&#x27;];
+  }
+  var rank = item.global_rank ? Number(item.global_rank) : &#x27;Unranked&#x27;;
+  var grade = item.security_grade ? String(item.security_grade).trim() : &#x27;—&#x27;;
+  var emailAuth = _sumlatorFormatEmailPosture(item.has_spf, item.has_dmarc);
+  var cdn = item.cdn_provider || item.hosting_provider || &#x27;—&#x27;;
+  var stack = Array.isArray(item.tech_stack) &amp;&amp; item.tech_stack.length ? item.tech_stack.slice(0, 6).join(&#x27;, &#x27;) : &#x27;—&#x27;;
+  var refSubnets = typeof item.ref_subnets === &#x27;number&#x27; ? Number(item.ref_subnets) : &#x27;—&#x27;;
+  return [rank, grade, emailAuth, cdn, stack, refSubnets];
+}
+
+/**
+ * Batch-enriches a range of domains (e.g. A2:A100) using a single POST /api/v1/bulk request
+ * with 6-hour CacheService caching (cache.getAll + cache.putAll) instead of 100 individual HTTP calls.
+ * Returns 6 columns per row: [Global Rank, Security Grade, Email Auth, CDN/Host, Tech Stack, Ref Subnets].
+ *
+ * @param {Array&lt;Array&lt;string&gt;&gt;|string} domainRange Range of domains (e.g. A2:A100)
+ * @param {boolean=} includeHeader Optional: set TRUE to prepend column headers (default FALSE)
+ * @return {Array&lt;Array&lt;string|number&gt;&gt;} 2D array aligned with input rows
+ * @customfunction
+ */
+function SUMLATOR_BULK(domainRange, includeHeader) {
+  var rows = Array.isArray(domainRange) ? domainRange : [[domainRange]];
+  var normalizedRows = [];
+  var uniqueDomains = [];
+  var seen = {};
+
+  for (var i = 0; i &lt; rows.length; i++) {
+    var cellVal = Array.isArray(rows[i]) ? rows[i][0] : rows[i];
+    var norm = _sumlatorNormalizeDomain(cellVal);
+    normalizedRows.push(norm);
+    if (norm &amp;&amp; !seen[norm]) {
+      seen[norm] = true;
+      uniqueDomains.push(norm);
+    }
+  }
+
+  var cache = _sumlatorGetCache();
+  var resolvedMap = {};
+  var errorMap = {};
+  var uncached = [];
+
+  var cacheKeys = [];
+  for (var j = 0; j &lt; uniqueDomains.length; j++) {
+    cacheKeys.push(&#x27;sumlator_v2_bulk_&#x27; + uniqueDomains[j]);
+  }
+  var cachedEntries = _sumlatorCacheGetAll(cache, cacheKeys);
+
+  for (var m = 0; m &lt; uniqueDomains.length; m++) {
+    var d = uniqueDomains[m];
+    var rawCached = cachedEntries[&#x27;sumlator_v2_bulk_&#x27; + d];
+    var hit = null;
+    if (rawCached) {
+      try {
+        hit = JSON.parse(rawCached);
+      } catch (e) {
+        hit = null;
+      }
+    }
+    if (hit) {
+      resolvedMap[d] = hit;
+    } else {
+      uncached.push(d);
+    }
+  }
+
+  // Fetch all uncached domains in chunks of 500 via POST /api/v1/bulk
+  for (var start = 0; start &lt; uncached.length; start += SUMLATOR_BULK_CHUNK_SIZE) {
+    var chunk = uncached.slice(start, start + SUMLATOR_BULK_CHUNK_SIZE);
+    var res = _sumlatorFetchBulkChunk(chunk, cache);
+    if (!res.ok) {
+      for (var c = 0; c &lt; chunk.length; c++) {
+        errorMap[chunk[c]] = res.error;
+      }
+      continue;
+    }
+    for (var domKey in res.items) {
+      if (Object.prototype.hasOwnProperty.call(res.items, domKey)) {
+        resolvedMap[domKey] = res.items[domKey];
+      }
+    }
+  }
+
+  var output = [];
+  if (includeHeader === true) {
+    output.push([&#x27;Global Rank&#x27;, &#x27;Security Grade&#x27;, &#x27;Email Auth&#x27;, &#x27;CDN / Host&#x27;, &#x27;Tech Stack&#x27;, &#x27;Ref Subnets&#x27;]);
+  }
+
+  for (var r = 0; r &lt; normalizedRows.length; r++) {
+    var dom = normalizedRows[r];
+    if (!dom) {
+      output.push([&#x27;&#x27;, &#x27;&#x27;, &#x27;&#x27;, &#x27;&#x27;, &#x27;&#x27;, &#x27;&#x27;]);
+    } else if (errorMap[dom]) {
+      output.push([&#x27;Error: &#x27; + errorMap[dom], &#x27;—&#x27;, &#x27;—&#x27;, &#x27;—&#x27;, &#x27;—&#x27;, &#x27;—&#x27;]);
+    } else {
+      output.push(_sumlatorBulkRowFromItem(resolvedMap[dom] || null));
+    }
+  }
+
+  return output;
+}
+</code></pre>
       </div>
     </section>
 
