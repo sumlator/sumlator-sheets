@@ -1,6 +1,6 @@
 # Sumlator Google Sheets Formulas (Free & Open)
 
-**Live Formula Guide & 1-Click Copy Script:** https://tqpqpqp.github.io/sumlator-sheets/
+> Live docs & setup portal: https://tqpqpqp.github.io/sumlator-sheets/
 
 Enrich domain lists directly inside Google Sheets using [Sumlator](https://sumlator.com) — zero paid add-ons, zero login required, 6-hour built-in cache.
 
