@@ -3,8 +3,8 @@
 > 7 free, zero-auth Google Sheets Apps Script formulas (`=SUMLATOR_RANK`, `=SUMLATOR_TECH`, `=SUMLATOR_SECURITY`, `=SUMLATOR_DMARC`, `=SUMLATOR_INFRA`, `=SUMLATOR_BACKLINKS`, and batched `=SUMLATOR_BULK(A2:A100)`).
 
 ## Links
-- Verbatim Script & 1-Click Copy Portal: https://tqpqpqp.github.io/sumlator-sheets/
-- GitHub Repository: https://github.com/tqpqpqp/sumlator-sheets
+- Verbatim Script & 1-Click Copy Portal: https://sumlator.github.io/sumlator-sheets/
+- GitHub Repository: https://github.com/sumlator/sumlator-sheets
 
 ## Canonical Platform & Discovery
 - Primary Machine Guide: https://sumlator.com/llms.txt
@@ -18,9 +18,9 @@
 - Kaggle Mirror (8 Public CC BY 4.0 Repos): https://www.kaggle.com/datasets/sumlator/sumlator-open-web-datasets-2026-12
 
 ## All 6 Sumlator GitHub Pages Portals
-- https://tqpqpqp.github.io/sumlator-mcp/
-- https://tqpqpqp.github.io/sumlator-cli/
-- https://tqpqpqp.github.io/sumlator-security-audit/
-- https://tqpqpqp.github.io/sumlator-sheets/
-- https://tqpqpqp.github.io/sumlator-duckdb-cookbook/
-- https://tqpqpqp.github.io/sumlator-open-datasets/
+- https://sumlator.github.io/sumlator-mcp/
+- https://sumlator.github.io/sumlator-cli/
+- https://sumlator.github.io/sumlator-security-audit/
+- https://sumlator.github.io/sumlator-sheets/
+- https://sumlator.github.io/sumlator-duckdb-cookbook/
+- https://sumlator.github.io/sumlator-open-datasets/

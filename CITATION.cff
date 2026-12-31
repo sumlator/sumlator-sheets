@@ -9,8 +9,8 @@ authors:
 version: "2.0.0"
 date-released: "2026-12-31"
 license: MIT
-repository-code: "https://github.com/tqpqpqp/sumlator-sheets"
-url: "https://tqpqpqp.github.io/sumlator-sheets/"
+repository-code: "https://github.com/sumlator/sumlator-sheets"
+url: "https://sumlator.github.io/sumlator-sheets/"
 keywords:
   - google-sheets
   - apps-script
