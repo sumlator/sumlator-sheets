@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+type: software
+message: "If you use Sumlator Google Sheets formulas in research, audits, or workflows, please cite it as below."
+title: "Sumlator Google Sheets Formulas"
+abstract: "Free Google Sheets Apps Script custom formulas (=SUMLATOR_RANK, =SUMLATOR_TECH, =SUMLATOR_DMARC, =SUMLATOR_SECURITY) for zero-auth domain ranking, tech-stack detection, email auth, and security header enrichment."
+authors:
+  - name: "Sumlator"
+    website: "https://sumlator.com"
+version: "1.1.0"
+date-released: "2026-12-31"
+license: MIT
+repository-code: "https://github.com/tqpqpqp/sumlator-sheets"
+url: "https://tqpqpqp.github.io/sumlator-sheets/"
+keywords:
+  - google-sheets
+  - apps-script
+  - domain-intelligence
+  - tech-stack
+  - dmarc
+  - seo
