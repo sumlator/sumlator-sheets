@@ -1,6 +1,6 @@
 /**
  * Sumlator Free Google Sheets Domain Intelligence Formulas (v2.0)
- * Source: https://sumlator.com/developers | https://github.com/tqpqpqp/sumlator-sheets
+ * Source: https://sumlator.com/developers | https://github.com/sumlator/sumlator-sheets
  *
  * Installation (30 seconds):
  *   1. Open Google Sheets -> Extensions -> Apps Script
