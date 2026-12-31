@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tqpqpqp.github.io/sumlator-sheets/sitemap.xml

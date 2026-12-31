@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sumlator Google Sheets Formulas — Free Domain Enrichment (MIT)</title>
+  <meta name="description" content="Free zero-auth Google Sheets Apps Script formulas (=SUMLATOR_RANK, =SUMLATOR_TECH, =SUMLATOR_DMARC, =SUMLATOR_SECURITY) with 6-hour caching across 19.39M+ domains.">
+  <link rel="canonical" href="https://tqpqpqp.github.io/sumlator-sheets/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sumlator Google Sheets Formulas — Free Domain Rank, Tech &amp; Security">
+  <meta property="og:description" content="30-second Apps Script setup for enriching domain lists inside Google Sheets with zero API keys, zero paid add-ons, and 6-hour caching.">
+  <meta property="og:url" content="https://tqpqpqp.github.io/sumlator-sheets/">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Sumlator Google Sheets Formulas — Free Domain Rank, Tech Stack & DMARC Enrichment", "url": "https://tqpqpqp.github.io/sumlator-sheets/", "description": "Free zero-auth Google Sheets Apps Script formulas (=SUMLATOR_RANK, =SUMLATOR_TECH, =SUMLATOR_DMARC, =SUMLATOR_SECURITY) powered by 19.39M+ ranked domains & 6.6M+ crawled sites."}, {"@type": "SoftwareApplication", "name": "Sumlator Google Sheets Formulas (sumlator-sheets)", "applicationCategory": "BusinessApplication", "operatingSystem": "Web (Google Sheets Apps Script)", "softwareVersion": "1.1.0", "license": "https://opensource.org/licenses/MIT", "url": "https://github.com/tqpqpqp/sumlator-sheets", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Sumlator", "url": "https://sumlator.com"}}]}</script>
+  <style>
+    :root {
+      --bg: #09090b;
+      --panel: #111114;
+      --border: #27272a;
+      --border-strong: #3f3f46;
+      --fg: #fafafa;
+      --muted: #a1a1aa;
+      --code-bg: #18181b;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #ffffff;
+        --panel: #fafafa;
+        --border: #e4e4e7;
+        --border-strong: #d4d4d8;
+        --fg: #09090b;
+        --muted: #52525b;
+        --code-bg: #f4f4f5;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+    a:hover { text-decoration-color: var(--fg); }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 28px 20px 64px; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .brand { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+    .badge { font-size: 11px; padding: 2px 7px; border: 1px solid var(--border-strong); border-radius: 4px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; }
+    nav a { text-decoration: none; color: var(--muted); }
+    nav a:hover { color: var(--fg); }
+    .hero { padding: 30px 0 24px; border-bottom: 1px solid var(--border); }
+    h1 { font-size: clamp(24px, 3vw, 34px); font-weight: 600; letter-spacing: -0.025em; margin: 0 0 10px; line-height: 1.15; }
+    .lead { margin: 0 0 16px; max-width: 820px; color: var(--muted); font-size: 15px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 5px; font-size: 13px; font-weight: 500; text-decoration: none; border: 1px solid var(--border-strong); background: var(--panel); color: var(--fg); cursor: pointer; }
+    .btn-primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    .btn:hover { opacity: 0.88; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 18px; }
+    .metric { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; }
+    .metric strong { display: block; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .metric span { font-size: 12px; color: var(--muted); }
+    section { padding: 28px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px; font-weight: 600; }
+    .card-desc { margin: 0; font-size: 12.5px; color: var(--muted); }
+    pre { margin: 0; padding: 10px 12px; background: var(--code-bg); border-radius: 4px; overflow-x: auto; font-size: 12px; line-height: 1.48; }
+    .code-scroll { max-height: 440px; overflow: auto; }
+    .copy-btn { font-size: 12px; padding: 4px 9px; border-radius: 4px; border: 1px solid var(--border-strong); background: var(--code-bg); color: var(--fg); cursor: pointer; white-space: nowrap; }
+    .copy-btn:hover { border-color: var(--fg); }
+    .steps { margin: 0 0 16px; padding-left: 20px; font-size: 14px; color: var(--muted); }
+    .steps li { margin-bottom: 6px; }
+    .steps strong { color: var(--fg); }
+    .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; font-size: 13px; }
+    .links-grid ul { margin: 6px 0 0; padding-left: 18px; }
+    .links-grid li { margin-bottom: 5px; color: var(--muted); }
+    footer { padding-top: 20px; font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="https://sumlator.com">Sumlator Sheets <span class="badge">v1.1.0 · Apps Script · MIT</span></a>
+      <nav aria-label="Primary links">
+        <a href="https://tqpqpqp.github.io/sumlator-open-datasets/">Open Datasets</a>
+        <a href="https://tqpqpqp.github.io/sumlator-mcp/">MCP Docs</a>
+        <a href="https://tqpqpqp.github.io/sumlator-cli/">CLI Docs</a>
+        <a href="https://tqpqpqp.github.io/sumlator-security-audit/">GitHub Action</a>
+        <a href="https://sumlator.com/bulk">Web Bulk (500)</a>
+        <a href="https://sumlator.com/developers">API Docs</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <h1>Free Google Sheets Formulas for Domain Intelligence</h1>
+      <p class="lead">Enrich domain lists directly inside Google Sheets across <strong>19.39M+ ranked domains</strong> and <strong>6.62M+ crawled websites</strong> from <a href="https://sumlator.com">Sumlator</a> — zero paid add-ons, zero API keys, and built-in 6-hour <code>CacheService</code> caching.</p>
+      <div class="cta-row">
+        <button type="button" class="btn btn-primary copy-btn" data-copy="/**
+ * Sumlator Free Google Sheets Domain Intelligence Formulas
+ * Source: https://sumlator.com/developers | https://github.com/tqpqpqp/sumlator-sheets
+ *
+ * Installation (30 seconds):
+ *   1. Open Google Sheets -&gt; Extensions -&gt; Apps Script
+ *   2. Paste this file and Save
+ *   3. Use directly in any cell:
+ *        =SUMLATOR_RANK(A2)
+ *        =SUMLATOR_TECH(A2)
+ *        =SUMLATOR_DMARC(A2)
+ *        =SUMLATOR_SECURITY(A2)
+ */
+
+var SUMLATOR_API_BASE = &#x27;https://sumlator.com/api/v1/domain/&#x27;;
+var SUMLATOR_CACHE_TTL_SEC = 21600; // 6 hours
+
+function _sumlatorNormalizeDomain(raw) {
+  if (!raw) return &#x27;&#x27;;
+  var s = String(raw).trim().toLowerCase();
+  s = s.replace(/^https?:\/\//, &#x27;&#x27;).split(&#x27;/&#x27;)[0].split(&#x27;?&#x27;)[0].split(&#x27;#&#x27;)[0];
+  s = s.replace(/^www\./, &#x27;&#x27;);
+  if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(s)) return &#x27;&#x27;;
+  return s;
+}
+
+function _sumlatorFetchProfile(rawDomain) {
+  var domain = _sumlatorNormalizeDomain(rawDomain);
+  if (!domain) return null;
+
+  var cache = CacheService.getScriptCache();
+  var cacheKey = &#x27;sumlator_v1_&#x27; + domain;
+  var cached = cache.get(cacheKey);
+  if (cached) {
+    try {
+      return JSON.parse(cached);
+    } catch (e) {}
+  }
+
+  var resp = UrlFetchApp.fetch(SUMLATOR_API_BASE + encodeURIComponent(domain), {
+    muteHttpExceptions: true,
+    headers: { Accept: &#x27;application/json&#x27; },
+  });
+  if (resp.getResponseCode() !== 200) return null;
+
+  var text = resp.getContentText();
+  try {
+    cache.put(cacheKey, text.slice(0, 95000), SUMLATOR_CACHE_TTL_SEC);
+  } catch (e) {}
+  return JSON.parse(text);
+}
+
+/**
+ * Returns the Sumlator Global Rank for a domain.
+ * @param {string} domain Domain or URL (e.g. &quot;github.com&quot;)
+ * @return {number|string} Global rank integer or &quot;Unranked&quot;
+ * @customfunction
+ */
+function SUMLATOR_RANK(domain) {
+  var data = _sumlatorFetchProfile(domain);
+  if (!data || !data.global_rank) return &#x27;Unranked&#x27;;
+  return Number(data.global_rank);
+}
+
+/**
+ * Returns detected technologies (comma-separated) for a domain.
+ * @param {string} domain Domain or URL
+ * @return {string} Detected tech stack
+ * @customfunction
+ */
+function SUMLATOR_TECH(domain) {
+  var data = _sumlatorFetchProfile(domain);
+  var stack = data &amp;&amp; data.tech &amp;&amp; Array.isArray(data.tech.tech_stack) ? data.tech.tech_stack : [];
+  return stack.length ? stack.join(&#x27;, &#x27;) : &#x27;—&#x27;;
+}
+
+/**
+ * Returns SPF &amp; DMARC email authentication posture for a domain.
+ * @param {string} domain Domain or URL
+ * @return {string} &quot;SPF + DMARC&quot;, &quot;SPF only&quot;, &quot;DMARC only&quot;, &quot;Missing&quot;, or &quot;Not checked&quot; (that lookup got no answer)
+ * @customfunction
+ */
+function SUMLATOR_DMARC(domain) {
+  var data = _sumlatorFetchProfile(domain);
+  var tech = data &amp;&amp; data.tech ? data.tech : null;
+  if (!tech) return &#x27;Unscanned&#x27;;
+  if (tech.has_spf &amp;&amp; tech.has_dmarc) return &#x27;SPF + DMARC&#x27;;
+  if (tech.has_spf) return tech.has_dmarc === false ? &#x27;SPF only&#x27; : &#x27;SPF (DMARC not checked)&#x27;;
+  if (tech.has_dmarc) return tech.has_spf === false ? &#x27;DMARC only&#x27; : &#x27;DMARC (SPF not checked)&#x27;;
+  return tech.has_spf === false &amp;&amp; tech.has_dmarc === false ? &#x27;Missing&#x27; : &#x27;Not checked&#x27;;
+}
+
+/**
+ * Returns the HTTP security header grade (A+..F) for a domain.
+ * @param {string} domain Domain or URL
+ * @return {string} Grade or &quot;—&quot;
+ * @customfunction
+ */
+function SUMLATOR_SECURITY(domain) {
+  var data = _sumlatorFetchProfile(domain);
+  var g = data &amp;&amp; data.tech &amp;&amp; data.tech.security_grade ? String(data.tech.security_grade).trim() : &#x27;&#x27;;
+  return g || &#x27;—&#x27;;
+}">Copy Full sumlator.gs Script</button>
+        <button type="button" class="btn copy-btn" data-copy="=SUMLATOR_RANK(A2)
+=SUMLATOR_TECH(A2)
+=SUMLATOR_DMARC(A2)
+=SUMLATOR_SECURITY(A2)">Copy All 4 Formulas</button>
+        <a class="btn" href="https://github.com/tqpqpqp/sumlator-sheets/releases/tag/v1.1.0">Release v1.1.0</a>
+        <a class="btn" href="https://sumlator.com/bulk">Need 500 at Once? Web Bulk Checker</a>
+      </div>
+      <div class="metrics">
+        <div class="metric"><strong>4 Formulas</strong><span>RANK · TECH · DMARC · SECURITY</span></div>
+        <div class="metric"><strong>19.39M+</strong><span>Multi-source ranked global domains</span></div>
+        <div class="metric"><strong>6.62M+</strong><span>Crawled websites · 9,200+ techs</span></div>
+        <div class="metric"><strong>6-Hour Cache</strong><span>Built-in Apps Script CacheService</span></div>
+        <div class="metric"><strong>0 Auth · MIT</strong><span>No OAuth marketplace add-on needed</span></div>
+      </div>
+    </div>
+
+    <section id="formulas">
+      <h2>Available Custom Formulas</h2>
+      <div class="grid">
+        <article class="card">
+  <div class="card-head"><span>Multi-Source Global Rank</span><button type="button" class="copy-btn" data-copy="=SUMLATOR_RANK(A2)">Copy Formula</button></div>
+  <pre><code>=SUMLATOR_RANK(A2)</code></pre>
+  <p class="card-desc">Returns Sumlator consensus Global Rank across 19.39M+ domains (CrUX 238 countries, Tranco, Majestic, Cisco Umbrella, Open PageRank, Cloudflare Radar, Common Crawl, Host.io, BuiltWith).</p>
+</article><article class="card">
+  <div class="card-head"><span>Detected Tech Stack</span><button type="button" class="copy-btn" data-copy="=SUMLATOR_TECH(A2)">Copy Formula</button></div>
+  <pre><code>=SUMLATOR_TECH(A2)</code></pre>
+  <p class="card-desc">Returns comma-separated technologies detected on the domain across 9,200+ signatures (CDN, CMS, frameworks, analytics, payment rails).</p>
+</article><article class="card">
+  <div class="card-head"><span>Email Auth Posture</span><button type="button" class="copy-btn" data-copy="=SUMLATOR_DMARC(A2)">Copy Formula</button></div>
+  <pre><code>=SUMLATOR_DMARC(A2)</code></pre>
+  <p class="card-desc">Returns SPF &amp; DMARC compliance status (&#x27;SPF + DMARC&#x27;, &#x27;SPF only&#x27;, &#x27;DMARC only&#x27;, &#x27;Missing&#x27;, or &#x27;Not checked&#x27;).</p>
+</article><article class="card">
+  <div class="card-head"><span>HTTP Security Grade</span><button type="button" class="copy-btn" data-copy="=SUMLATOR_SECURITY(A2)">Copy Formula</button></div>
+  <pre><code>=SUMLATOR_SECURITY(A2)</code></pre>
+  <p class="card-desc">Returns HTTP security header grade from A+ through F (evaluating HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy).</p>
+</article>
+      </div>
+    </section>
+
+    <section id="setup">
+      <h2>30-Second Setup (Extensions &rarr; Apps Script)</h2>
+      <ol class="steps">
+        <li>In Google Sheets, open <strong>Extensions &rarr; Apps Script</strong>.</li>
+        <li>Click <strong>Copy Full sumlator.gs Script</strong> below, paste into <code>Code.gs</code>, and click <strong>Save</strong>.</li>
+        <li>Return to your spreadsheet and enter <code>=SUMLATOR_RANK(A2)</code>, <code>=SUMLATOR_TECH(A2)</code>, <code>=SUMLATOR_DMARC(A2)</code>, or <code>=SUMLATOR_SECURITY(A2)</code>.</li>
+      </ol>
+      <div class="card">
+        <div class="card-head"><span>sumlator.gs (MIT Licensed · Verbatim Source)</span><button type="button" class="copy-btn" data-copy="/**
+ * Sumlator Free Google Sheets Domain Intelligence Formulas
+ * Source: https://sumlator.com/developers | https://github.com/tqpqpqp/sumlator-sheets
+ *
+ * Installation (30 seconds):
+ *   1. Open Google Sheets -&gt; Extensions -&gt; Apps Script
+ *   2. Paste this file and Save
+ *   3. Use directly in any cell:
+ *        =SUMLATOR_RANK(A2)
+ *        =SUMLATOR_TECH(A2)
+ *        =SUMLATOR_DMARC(A2)
+ *        =SUMLATOR_SECURITY(A2)
+ */
+
+var SUMLATOR_API_BASE = &#x27;https://sumlator.com/api/v1/domain/&#x27;;
+var SUMLATOR_CACHE_TTL_SEC = 21600; // 6 hours
+
+function _sumlatorNormalizeDomain(raw) {
+  if (!raw) return &#x27;&#x27;;
+  var s = String(raw).trim().toLowerCase();
+  s = s.replace(/^https?:\/\//, &#x27;&#x27;).split(&#x27;/&#x27;)[0].split(&#x27;?&#x27;)[0].split(&#x27;#&#x27;)[0];
+  s = s.replace(/^www\./, &#x27;&#x27;);
+  if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(s)) return &#x27;&#x27;;
+  return s;
+}
+
+function _sumlatorFetchProfile(rawDomain) {
+  var domain = _sumlatorNormalizeDomain(rawDomain);
+  if (!domain) return null;
+
+  var cache = CacheService.getScriptCache();
+  var cacheKey = &#x27;sumlator_v1_&#x27; + domain;
+  var cached = cache.get(cacheKey);
+  if (cached) {
+    try {
+      return JSON.parse(cached);
+    } catch (e) {}
+  }
+
+  var resp = UrlFetchApp.fetch(SUMLATOR_API_BASE + encodeURIComponent(domain), {
+    muteHttpExceptions: true,
+    headers: { Accept: &#x27;application/json&#x27; },
+  });
+  if (resp.getResponseCode() !== 200) return null;
+
+  var text = resp.getContentText();
+  try {
+    cache.put(cacheKey, text.slice(0, 95000), SUMLATOR_CACHE_TTL_SEC);
+  } catch (e) {}
+  return JSON.parse(text);
+}
+
+/**
+ * Returns the Sumlator Global Rank for a domain.
+ * @param {string} domain Domain or URL (e.g. &quot;github.com&quot;)
+ * @return {number|string} Global rank integer or &quot;Unranked&quot;
+ * @customfunction
+ */
+function SUMLATOR_RANK(domain) {
+  var data = _sumlatorFetchProfile(domain);
+  if (!data || !data.global_rank) return &#x27;Unranked&#x27;;
+  return Number(data.global_rank);
+}
+
+/**
+ * Returns detected technologies (comma-separated) for a domain.
+ * @param {string} domain Domain or URL
+ * @return {string} Detected tech stack
+ * @customfunction
+ */
+function SUMLATOR_TECH(domain) {
+  var data = _sumlatorFetchProfile(domain);
+  var stack = data &amp;&amp; data.tech &amp;&amp; Array.isArray(data.tech.tech_stack) ? data.tech.tech_stack : [];
+  return stack.length ? stack.join(&#x27;, &#x27;) : &#x27;—&#x27;;
+}
+
+/**
+ * Returns SPF &amp; DMARC email authentication posture for a domain.
+ * @param {string} domain Domain or URL
+ * @return {string} &quot;SPF + DMARC&quot;, &quot;SPF only&quot;, &quot;DMARC only&quot;, &quot;Missing&quot;, or &quot;Not checked&quot; (that lookup got no answer)
+ * @customfunction
+ */
+function SUMLATOR_DMARC(domain) {
+  var data = _sumlatorFetchProfile(domain);
+  var tech = data &amp;&amp; data.tech ? data.tech : null;
+  if (!tech) return &#x27;Unscanned&#x27;;
+  if (tech.has_spf &amp;&amp; tech.has_dmarc) return &#x27;SPF + DMARC&#x27;;
+  if (tech.has_spf) return tech.has_dmarc === false ? &#x27;SPF only&#x27; : &#x27;SPF (DMARC not checked)&#x27;;
+  if (tech.has_dmarc) return tech.has_spf === false ? &#x27;DMARC only&#x27; : &#x27;DMARC (SPF not checked)&#x27;;
+  return tech.has_spf === false &amp;&amp; tech.has_dmarc === false ? &#x27;Missing&#x27; : &#x27;Not checked&#x27;;
+}
+
+/**
+ * Returns the HTTP security header grade (A+..F) for a domain.
+ * @param {string} domain Domain or URL
+ * @return {string} Grade or &quot;—&quot;
+ * @customfunction
+ */
+function SUMLATOR_SECURITY(domain) {
+  var data = _sumlatorFetchProfile(domain);
+  var g = data &amp;&amp; data.tech &amp;&amp; data.tech.security_grade ? String(data.tech.security_grade).trim() : &#x27;&#x27;;
+  return g || &#x27;—&#x27;;
+}">Copy Script</button></div>
+        <pre class="code-scroll"><code>/**
+ * Sumlator Free Google Sheets Domain Intelligence Formulas
+ * Source: https://sumlator.com/developers | https://github.com/tqpqpqp/sumlator-sheets
+ *
+ * Installation (30 seconds):
+ *   1. Open Google Sheets -&gt; Extensions -&gt; Apps Script
+ *   2. Paste this file and Save
+ *   3. Use directly in any cell:
+ *        =SUMLATOR_RANK(A2)
+ *        =SUMLATOR_TECH(A2)
+ *        =SUMLATOR_DMARC(A2)
+ *        =SUMLATOR_SECURITY(A2)
+ */
+
+var SUMLATOR_API_BASE = &#x27;https://sumlator.com/api/v1/domain/&#x27;;
+var SUMLATOR_CACHE_TTL_SEC = 21600; // 6 hours
+
+function _sumlatorNormalizeDomain(raw) {
+  if (!raw) return &#x27;&#x27;;
+  var s = String(raw).trim().toLowerCase();
+  s = s.replace(/^https?:\/\//, &#x27;&#x27;).split(&#x27;/&#x27;)[0].split(&#x27;?&#x27;)[0].split(&#x27;#&#x27;)[0];
+  s = s.replace(/^www\./, &#x27;&#x27;);
+  if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(s)) return &#x27;&#x27;;
+  return s;
+}
+
+function _sumlatorFetchProfile(rawDomain) {
+  var domain = _sumlatorNormalizeDomain(rawDomain);
+  if (!domain) return null;
+
+  var cache = CacheService.getScriptCache();
+  var cacheKey = &#x27;sumlator_v1_&#x27; + domain;
+  var cached = cache.get(cacheKey);
+  if (cached) {
+    try {
+      return JSON.parse(cached);
+    } catch (e) {}
+  }
+
+  var resp = UrlFetchApp.fetch(SUMLATOR_API_BASE + encodeURIComponent(domain), {
+    muteHttpExceptions: true,
+    headers: { Accept: &#x27;application/json&#x27; },
+  });
+  if (resp.getResponseCode() !== 200) return null;
+
+  var text = resp.getContentText();
+  try {
+    cache.put(cacheKey, text.slice(0, 95000), SUMLATOR_CACHE_TTL_SEC);
+  } catch (e) {}
+  return JSON.parse(text);
+}
+
+/**
+ * Returns the Sumlator Global Rank for a domain.
+ * @param {string} domain Domain or URL (e.g. &quot;github.com&quot;)
+ * @return {number|string} Global rank integer or &quot;Unranked&quot;
+ * @customfunction
+ */
+function SUMLATOR_RANK(domain) {
+  var data = _sumlatorFetchProfile(domain);
+  if (!data || !data.global_rank) return &#x27;Unranked&#x27;;
+  return Number(data.global_rank);
+}
+
+/**
+ * Returns detected technologies (comma-separated) for a domain.
+ * @param {string} domain Domain or URL
+ * @return {string} Detected tech stack
+ * @customfunction
+ */
+function SUMLATOR_TECH(domain) {
+  var data = _sumlatorFetchProfile(domain);
+  var stack = data &amp;&amp; data.tech &amp;&amp; Array.isArray(data.tech.tech_stack) ? data.tech.tech_stack : [];
+  return stack.length ? stack.join(&#x27;, &#x27;) : &#x27;—&#x27;;
+}
+
+/**
+ * Returns SPF &amp; DMARC email authentication posture for a domain.
+ * @param {string} domain Domain or URL
+ * @return {string} &quot;SPF + DMARC&quot;, &quot;SPF only&quot;, &quot;DMARC only&quot;, &quot;Missing&quot;, or &quot;Not checked&quot; (that lookup got no answer)
+ * @customfunction
+ */
+function SUMLATOR_DMARC(domain) {
+  var data = _sumlatorFetchProfile(domain);
+  var tech = data &amp;&amp; data.tech ? data.tech : null;
+  if (!tech) return &#x27;Unscanned&#x27;;
+  if (tech.has_spf &amp;&amp; tech.has_dmarc) return &#x27;SPF + DMARC&#x27;;
+  if (tech.has_spf) return tech.has_dmarc === false ? &#x27;SPF only&#x27; : &#x27;SPF (DMARC not checked)&#x27;;
+  if (tech.has_dmarc) return tech.has_spf === false ? &#x27;DMARC only&#x27; : &#x27;DMARC (SPF not checked)&#x27;;
+  return tech.has_spf === false &amp;&amp; tech.has_dmarc === false ? &#x27;Missing&#x27; : &#x27;Not checked&#x27;;
+}
+
+/**
+ * Returns the HTTP security header grade (A+..F) for a domain.
+ * @param {string} domain Domain or URL
+ * @return {string} Grade or &quot;—&quot;
+ * @customfunction
+ */
+function SUMLATOR_SECURITY(domain) {
+  var data = _sumlatorFetchProfile(domain);
+  var g = data &amp;&amp; data.tech &amp;&amp; data.tech.security_grade ? String(data.tech.security_grade).trim() : &#x27;&#x27;;
+  return g || &#x27;—&#x27;;
+}</code></pre>
+      </div>
+    </section>
+
+    <section id="ecosystem">
+      <h2>All 5 Sumlator Open-Source Portals &amp; Live Tools</h2>
+      <div class="links-grid">
+        <div>
+          <strong>Live GitHub Pages Portals (5/5)</strong>
+          <ul>
+            <li><a href="https://tqpqpqp.github.io/sumlator-open-datasets/">Open Web Infrastructure Datasets (CC BY 4.0 Parquet/CSV)</a></li>
+            <li><a href="https://tqpqpqp.github.io/sumlator-mcp/">Official MCP Server Docs (20 Zero-Auth Tools)</a></li>
+            <li><a href="https://tqpqpqp.github.io/sumlator-cli/">Zero-Dependency CLI Reference (search, audit, bulk)</a></li>
+            <li><a href="https://tqpqpqp.github.io/sumlator-security-audit/">GitHub Action CI/CD Security Audit Workflows</a></li>
+            <li><a href="https://tqpqpqp.github.io/sumlator-sheets/">Google Sheets Domain Enrichment Formulas (this portal)</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Live Web Tools &amp; Research</strong>
+          <ul>
+            <li><a href="https://sumlator.com/bulk">Web Bulk Domain Checker (up to 500 domains)</a></li>
+            <li><a href="https://sumlator.com/explorer">Raw HTML/Header/Script Search Engine</a></li>
+            <li><a href="https://sumlator.com/developers">OpenAPI &amp; Developer Documentation</a></li>
+            <li><a href="https://sumlator.com/reports">SHA-256 Verified Empirical Studies</a></li>
+            <li><a href="https://github.com/tqpqpqp">GitHub Profile Showcase (github.com/tqpqpqp)</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>MIT Licensed · Zero external add-ons · Powered by sumlator.com/api/v1/domain/</span>
+      <span>Published by <a href="https://sumlator.com">Sumlator</a> · <a href="https://github.com/tqpqpqp/sumlator-sheets">sumlator-sheets</a></span>
+    </footer>
+  </div>
+  <script>
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var val = btn.getAttribute('data-copy') || '';
+        if (!val) return;
+        var orig = btn.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(function () {
+            btn.textContent = 'Copied!';
+            setTimeout(function () { btn.textContent = orig; }, 1400);
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
