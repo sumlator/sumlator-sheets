@@ -198,3 +198,40 @@ test('single-domain formulas return explicit Error on HTTP 500 instead of Unrank
   assert.equal(sandbox.SUMLATOR_SECURITY('down.example'), 'Error: HTTP 500');
   assert.equal(sandbox.SUMLATOR_BACKLINKS('down.example'), 'Error: HTTP 500');
 });
+
+test('SUMLATOR_EXPLORE fetches live B2B technographics cohort, caches 6h, and formats 7 columns', () => {
+  let exploreCalls = 0;
+  const sandbox = createSandbox((url) => {
+    exploreCalls += 1;
+    assert.equal(url, 'https://sumlator.com/api/v1/explore?q=tech%3Ashopify%20country%3ADE&limit=15');
+    return {
+      getResponseCode: () => 200,
+      getContentText: () =>
+        JSON.stringify({
+          items: [
+            {
+              domain: 'eventim.de',
+              global_rank: 3898,
+              primary_country: 'DE',
+              security_grade: 'B',
+              email_provider: 'Proofpoint',
+              cdn_provider: 'Cloudflare',
+              tech_stack: ['Shopify', 'Cloudflare'],
+            },
+          ],
+        }),
+    };
+  });
+
+  const rows = JSON.parse(JSON.stringify(sandbox.SUMLATOR_EXPLORE('tech:shopify country:DE', 15, true)));
+  assert.equal(exploreCalls, 1);
+  assert.equal(rows.length, 2);
+  assert.deepEqual(rows[0], ['Domain', 'Global Rank', 'Country', 'Security Grade', 'Email Provider', 'CDN', 'Tech Stack']);
+  assert.deepEqual(rows[1], ['eventim.de', 3898, 'DE', 'B', 'Proofpoint', 'Cloudflare', 'Shopify, Cloudflare']);
+
+  // Second call hits CacheService with 0 additional HTTP requests
+  const cached = JSON.parse(JSON.stringify(sandbox.SUMLATOR_EXPLORE('tech:shopify country:DE', 15, false)));
+  assert.equal(exploreCalls, 1);
+  assert.equal(cached.length, 1);
+  assert.equal(cached[0][0], 'eventim.de');
+});

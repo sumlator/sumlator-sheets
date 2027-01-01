@@ -18,6 +18,7 @@
 var SUMLATOR_API_ORIGIN = 'https://sumlator.com';
 var SUMLATOR_API_BASE = SUMLATOR_API_ORIGIN + '/api/v1/domain/';
 var SUMLATOR_BULK_URL = SUMLATOR_API_ORIGIN + '/api/v1/bulk';
+var SUMLATOR_EXPLORE_URL = SUMLATOR_API_ORIGIN + '/api/v1/explore';
 var SUMLATOR_CACHE_TTL_SEC = 21600; // 6 hours
 var SUMLATOR_BULK_CHUNK_SIZE = 500;
 
@@ -408,4 +409,85 @@ function SUMLATOR_BULK(domainRange, includeHeader) {
   }
 
   return output;
+}
+
+/**
+ * Pull live B2B technographics lead tables directly from Sumlator Explorer (/api/v1/explore).
+ * Example: =SUMLATOR_EXPLORE("tech:shopify country:DE", 25, TRUE)
+ *
+ * @param {string} query Sumlator Explorer query (e.g. "tech:shopify country:DE", "tech:stripe country:DE")
+ * @param {number=} limit Number of domains to return (1..50, default 20)
+ * @param {boolean=} includeHeader Pass TRUE to include a header row (default TRUE)
+ * @return {Array<Array<*>>} 2D table: [Domain, Global Rank, Country, Security Grade, Email Provider, CDN, Tech Stack]
+ * @customfunction
+ */
+function SUMLATOR_EXPLORE(query, limit, includeHeader) {
+  var q = String(query === null || query === undefined ? '' : query).trim();
+  if (!q) return [['Error: Provide a Sumlator query (e.g. "tech:shopify country:DE")']];
+
+  var parsedLimit = Number(limit);
+  var safeLimit = isFinite(parsedLimit) && parsedLimit >= 1 ? Math.min(50, Math.floor(parsedLimit)) : 20;
+  var withHeader = includeHeader !== false;
+
+  var cache = _sumlatorGetCache();
+  var cacheKey = 'sumlator_v2_explore_' + safeLimit + '_' + q.slice(0, 140);
+  var items = null;
+
+  if (cache) {
+    var cached = cache.get(cacheKey);
+    if (cached) {
+      try {
+        items = JSON.parse(cached);
+      } catch (e) {
+        items = null;
+      }
+    }
+  }
+
+  if (!items) {
+    var url = SUMLATOR_EXPLORE_URL + '?q=' + encodeURIComponent(q) + '&limit=' + safeLimit;
+    var resp = UrlFetchApp.fetch(url, {
+      muteHttpExceptions: true,
+      headers: { Accept: 'application/json' },
+    });
+    var code = resp.getResponseCode();
+    if (code !== 200) {
+      return [['Error: HTTP ' + code]];
+    }
+    var text = resp.getContentText();
+    var parsed = null;
+    try {
+      parsed = JSON.parse(text);
+    } catch (e) {
+      return [['Error: Invalid JSON']];
+    }
+    items = Array.isArray(parsed && parsed.items) ? parsed.items : [];
+    if (cache) {
+      try {
+        var serialized = JSON.stringify(items);
+        if (serialized.length <= 95000) {
+          cache.put(cacheKey, serialized, SUMLATOR_CACHE_TTL_SEC);
+        }
+      } catch (e) {}
+    }
+  }
+
+  var rows = [];
+  if (withHeader) {
+    rows.push(['Domain', 'Global Rank', 'Country', 'Security Grade', 'Email Provider', 'CDN', 'Tech Stack']);
+  }
+  for (var i = 0; i < items.length; i++) {
+    var it = items[i] || {};
+    var stack = Array.isArray(it.tech_stack) ? it.tech_stack.slice(0, 6).join(', ') : '';
+    rows.push([
+      it.domain || '—',
+      it.global_rank !== null && it.global_rank !== undefined ? it.global_rank : '—',
+      it.primary_country || '—',
+      it.security_grade || '—',
+      it.email_provider || '—',
+      it.cdn_provider || '—',
+      stack || '—',
+    ]);
+  }
+  return rows;
 }
