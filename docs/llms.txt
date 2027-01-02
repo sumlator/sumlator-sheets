@@ -1,26 +1,28 @@
-# Sumlator Google Sheets Formulas (v2.0.0)
+# Sumlator for Google Sheets & Excel (v2.0)
 
-> 8 free, zero-auth Google Sheets Apps Script formulas (`=SUMLATOR_EXPLORE`, `=SUMLATOR_BULK(A2:A100)`, `=SUMLATOR_RANK`, `=SUMLATOR_TECH`, `=SUMLATOR_SECURITY`, `=SUMLATOR_DMARC`, `=SUMLATOR_INFRA`, `=SUMLATOR_BACKLINKS`) plus Clay & n8n B2B technographics workflows.
+> **Global Website Rankings & Live Web Stack Search.** Zero-auth Google Sheets (`=IMPORTDATA(...)` & 7-function Apps Script `sumlator.gs`) and Excel Power Query formulas for Sumlator (https://sumlator.com): 19.5M+ multi-source website rankings (9 sources, 238 countries), 9.0M+ deep-crawled sites, 50,000+ tracked technologies, bulk CSV enrichment & live security/AI-readiness.
 
-## Links
-- Verbatim Script & 1-Click Copy Portal: https://sumlator.github.io/sumlator-sheets/
-- GitHub Repository: https://github.com/sumlator/sumlator-sheets
+## Official Links
+- Interactive Formula Generator & Live CSV Preview: https://sumlator.github.io/sumlator-sheets/
+- Apps Script Source (`sumlator.gs`): https://github.com/sumlator/sumlator-sheets/blob/main/sumlator.gs
+- GitHub Repository (MIT): https://github.com/sumlator/sumlator-sheets
+- Companion n8n Workflow Studio: https://sumlator.github.io/n8n-nodes-sumlator/
+- Root Ecosystem Portal: https://sumlator.github.io/
 
-## Canonical Platform & Discovery
-- Primary Machine Guide: https://sumlator.com/llms.txt
-- OpenAPI 3.1 Spec: https://sumlator.com/api/v1/openapi.json
-- ARD 1.0 AI Catalog: https://sumlator.com/.well-known/ai-catalog.json
-- MCP Server Card: https://sumlator.com/.well-known/mcp/server-card.json
-- Official MCP Registry (`v2.1.0`): https://registry.modelcontextprotocol.io/v0.1/servers/io.github.sumlator%2Fsumlator-mcp/versions/latest
-- Live Raw Web Search Explorer: https://sumlator.com/explorer
-- Open Datasets Portal (20 CC BY 4.0 Parquet Sets): https://sumlator.com/datasets
-- Hugging Face Hub (8 Public CC BY 4.0 Repos): https://huggingface.co/sumlator
-- Kaggle Mirror (8 Public CC BY 4.0 Repos): https://www.kaggle.com/datasets/sumlator/sumlator-open-web-datasets-2026-12
+## Zero-Script Native Google Sheets Formulas
+- Bulk CSV Enrichment (up to 100 domains): `=IMPORTDATA("https://sumlator.com/api/v1/bulk?domains=cloudflare.com,stripe.com&format=csv")`
+- Dynamic Range Enrichment: `=IMPORTDATA("https://sumlator.com/api/v1/bulk?domains=" & ENCODEURL(TEXTJOIN(",", TRUE, A2:A50)) & "&format=csv")`
+- Live CC BY 4.0 Dataset Import: `=IMPORTDATA("https://sumlator.com/api/v1/datasets/top-1000-global?format=csv")`
 
-## All 6 Sumlator GitHub Pages Portals
-- https://sumlator.github.io/sumlator-mcp/
-- https://sumlator.github.io/sumlator-cli/
-- https://sumlator.github.io/sumlator-security-audit/
-- https://sumlator.github.io/sumlator-sheets/
-- https://sumlator.github.io/sumlator-duckdb-cookbook/
-- https://sumlator.github.io/sumlator-open-datasets/
+## Apps Script Custom Functions (`sumlator.gs` v2.0 — 6-hour `CacheService`)
+- `=SUMLATOR_BULK(A2:A100, TRUE)` — single `POST /api/v1/bulk` for up to 500 domains (6 columns: Global Rank, Security Grade, Email Auth, CDN/Host, Tech Stack, Ref Subnets)
+- `=SUMLATOR_RANK(A2)` — 9-source Global Website Rank
+- `=SUMLATOR_TECH(A2)` — detected technology stack
+- `=SUMLATOR_SECURITY(A2)` — HTTP Security Header grade (`A+..F`)
+- `=SUMLATOR_DMARC(A2)` — SPF & DMARC email authentication posture
+- `=SUMLATOR_INFRA(A2)` — `CDN | DNS | Email | ASN` summary
+- `=SUMLATOR_BACKLINKS(A2)` — Common Crawl 126.1M inbound referring domains count
+
+## Open Data & Citations
+- Evergreen CERN Zenodo Concept DOI: https://doi.org/10.5281/zenodo.25889301
+- Latest v2027.01.2 Release DOI: https://doi.org/10.5281/zenodo.25892607
